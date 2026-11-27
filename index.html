@@ -1,152 +1,197 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Bíblia Kids</title>
-    <meta name="theme-color" content="#667eea">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="google-site-verification=hljBNhB4vUdm_NJ3V4RyKOMe1ew8ZrtEkwkCzvY03bM" />
+  
+  <!-- =================================================================== -->
+  <!-- COLE A META TAG DE VERIFICAÇÃO DO GOOGLE SEARCH CONSOLE LOGO ABAIXO -->
+  <!-- Exemplo: <meta name="google-site-verification" content="seu-codigo" /> -->
+  <!-- =================================================================== -->
+  
+  <title>[NOME DO SEU ESTÚDIO] — Desenvolvimento de Aplicativos e Jogos</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --border: #e2e8f0;
+    }
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <link rel="stylesheet" href="styles.css">
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 1.25rem;
+    }
+
+    nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      margin: 0 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      color: #334155;
+    }
+
+    ul {
+      margin: 0.5rem 0 1rem 1.5rem;
+      color: #334155;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+  </style>
 </head>
-
 <body>
 
-    <div class="container">
-        <header class="header">
-            <h1>Bíblia Kids</h1>
-            <p class="subtitle">Histórias, quizzes e muita diversão!</p>
-        </header>
-
-        <section id="stories-section" class="section active">
-            <div class="stories-grid" id="stories-grid"></div>
-        </section>
-
-        <section id="quizzes-section" class="section">
-            <h2 style="color:white; text-align:center; margin-bottom:20px; text-shadow:0 2px 4px rgba(0,0,0,0.2);">
-                <i class="fa-solid fa-puzzle-piece"></i> Desafios
-            </h2>
-            <div class="stories-grid" id="quizzes-grid"></div>
-        </section>
-
-        <section id="favorites-section" class="section">
-            <h2 style="color:white; text-align:center; margin-bottom:20px;">Suas Favoritas</h2>
-            <div class="stories-grid" id="favorites-grid"></div>
-        </section>
-
-        <section id="coloring-section" class="section">
-            <h2 style="color:white; text-align:center; margin-bottom:20px;">Galeria de Arte</h2>
-            <div class="coloring-gallery" id="coloring-gallery"></div>
-        </section>
-
-        <section id="progress-section" class="section">
-            <div class="card">
-                <h2>Suas Conquistas</h2>
-                <div class="stats-grid">
-                    <div class="stat">
-                        <span class="stat-number" id="stories-read">0</span>
-                        <span>Histórias</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number" id="quiz-correct">0</span>
-                        <span>Quizzes</span>
-                    </div>
-                </div>
-
-                <h3 style="margin:20px 0 10px; color:#777;">Sua Coleção de Medalhas</h3>
-                <div class="badges">
-                    <div class="badge" id="badge-1" title="Primeira história"><i class="fa-solid fa-book-open"></i>
-                    </div>
-                    <div class="badge" id="badge-2" title="5 histórias"><i class="fa-solid fa-star"></i></div>
-                    <div class="badge" id="badge-3" title="10 histórias"><i class="fa-solid fa-crown"></i></div>
-                    <div class="badge" id="badge-4" title="Quiz Master"><i class="fa-solid fa-graduation-cap"></i></div>
-                    <div class="badge" id="badge-5" title="30 min lendo"><i class="fa-solid fa-clock"></i></div>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <nav class="bottom-nav">
-        <div class="nav-item active" onclick="showSection('stories')">
-            <i class="fa-solid fa-book-bible"></i>
-            <span class="nav-label">Histórias</span>
-        </div>
-
-        <div class="nav-item" onclick="showSection('quizzes')">
-            <i class="fa-solid fa-puzzle-piece"></i>
-            <span class="nav-label">Quiz</span>
-        </div>
-
-        <div class="nav-item" onclick="showSection('favorites')">
-            <i class="fa-solid fa-heart"></i>
-            <span class="nav-label">Favoritas</span>
-        </div>
-        <div class="nav-item" onclick="showSection('coloring')">
-            <i class="fa-solid fa-paintbrush"></i>
-            <span class="nav-label">Colorir</span>
-        </div>
-        <div class="nav-item" onclick="showSection('progress')">
-            <i class="fa-solid fa-trophy"></i>
-            <span class="nav-label">Troféus</span>
-        </div>
+  <header>
+    <span class="badge">Desenvolvedor Independente</span>
+    <h1>[NOME DO SEU ESTÚDIO]</h1>
+    <p>Criação de aplicativos mobile e jogos digitais focados em qualidade, desempenho e experiência do usuário.</p>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#privacidade">Política de Privacidade</a>
+      <a href="#contato">Contato</a>
     </nav>
+  </header>
 
-    <div id="story-reader" class="modal">
-        <div class="modal-header">
-            <button class="btn-back" onclick="closeReader()">
-                <i class="fa-solid fa-arrow-left"></i> Voltar
-            </button>
-            <button class="btn-audio" id="audio-btn" onclick="toggleAudio()">
-                <i class="fa-solid fa-play"></i> Ouvir
-            </button>
-        </div>
-        <div id="story-reader-content" class="modal-content"></div>
-    </div>
+  <main>
+    <section id="sobre">
+      <h2>Sobre Nós</h2>
+      <p>
+        <strong>[NOME DO SEU ESTÚDIO]</strong> desenvolve e publica aplicações para dispositivos Android na Google Play Store. Nosso foco é entregar ferramentas práticas e experiências interativas bem construídas, respeitando a privacidade e a segurança dos nossos usuários.
+      </p>
+    </section>
 
-    <div id="quiz-modal" class="modal" style="background: #f8f9fa;">
-        <div class="modal-header">
-            <button class="btn-back" onclick="closeQuiz()">
-                <i class="fa-solid fa-arrow-left"></i> Sair
-            </button>
-            <span style="font-weight:bold; color:#667eea; font-size:1.2em;">Hora do Quiz!</span>
-            <div style="width:80px;"></div>
-        </div>
-        <div id="quiz-content" class="modal-content"
-            style="max-width: 500px; margin: 0 auto; text-align: center; padding-top:40px;">
-        </div>
-    </div>
+    <section id="privacidade">
+      <h2>Política de Privacidade</h2>
+      <p><strong>Última atualização:</strong> Novembro de 2026</p>
+      <p>
+        Esta Política de Privacidade descreve como <strong>[NOME DO SEU ESTÚDIO]</strong> ("nós", "nosso") trata as informações nos aplicativos e jogos publicados sob nossa conta de desenvolvedor.
+      </p>
 
-    <div id="coloring-screen">
-        <canvas id="coloring-canvas"></canvas>
+      <h3>1. Coleta e Uso de Dados</h3>
+      <p>
+        Nossos aplicativos são projetados para coletar o mínimo de informações necessário para seu funcionamento adequado. Dependendo do aplicativo utilizado, podemos processar:
+      </p>
+      <ul>
+        <li><strong>Dados técnicos e de diagnóstico:</strong> informações básicas sobre o dispositivo, sistema operacional e registros de falhas (crash logs) para corrigir erros e melhorar a estabilidade.</li>
+        <li><strong>Preferências locais:</strong> progresso de uso ou configurações salvas diretamente no dispositivo do usuário.</li>
+      </ul>
 
-        <div class="coloring-actions">
-            <button class="action-btn" onclick="clearCanvas()" title="Reiniciar Desenho">
-                <i class="fa-solid fa-rotate-left"></i>
-            </button>
-            <button class="action-btn" onclick="closeColoring()" title="Salvar e Sair"
-                style="background:var(--success); color:white;">
-                <i class="fa-solid fa-check"></i>
-            </button>
-        </div>
+      <h3>2. Serviços de Terceiros</h3>
+      <p>
+        Nossos aplicativos podem utilizar serviços de terceiros (como Google Play Services, Firebase ou redes de anúncios) que possuem suas próprias políticas de privacidade e podem coletar identificadores anônimos conforme necessário para operar.
+      </p>
 
-        <div class="color-palette">
-            <div class="color-btn active" data-color="#e74c3c"></div>
-            <div class="color-btn" data-color="#e67e22"></div>
-            <div class="color-btn" data-color="#f1c40f"></div>
-            <div class="color-btn" data-color="#2ecc71"></div>
-            <div class="color-btn" data-color="#3498db"></div>
-            <div class="color-btn" data-color="#9b59b6"></div>
-            <div class="color-btn" data-color="#8e44ad"></div>
-            <div class="color-btn" data-color="#ffadcb"></div>
-            <div class="color-btn" data-color="#603813"></div>
-            <div class="color-btn" data-color="#7f8c8d"></div>
-            <div class="color-btn" data-color="#000000"></div>
-        </div>
-    </div>
+      <h3>3. Segurança e Compartilhamento</h3>
+      <p>
+        Não vendemos, alugamos ou comercializamos dados pessoais dos usuários. Adotamos práticas padrão de segurança para proteger quaisquer informações processadas pelos nossos aplicativos.
+      </p>
 
-    <script src="script.js"></script>
+      <h3>4. Direitos do Usuário e Exclusão de Dados</h3>
+      <p>
+        Você pode solicitar informações sobre seus dados ou pedir a exclusão de registros associados ao uso de nossos aplicativos a qualquer momento entrando em contato pelo e-mail abaixo.
+      </p>
+    </section>
+
+    <section id="contato">
+      <h2>Contato e Suporte</h2>
+      <p>
+        Para dúvidas, suporte técnico ou solicitações relacionadas à privacidade, entre em contato:
+      </p>
+      <p>
+        <strong>E-mail:</strong> <a href="mailto:[SEU-EMAIL@DOMINIO.COM]">[SEU-EMAIL@DOMINIO.COM]</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 [NOME DO SEU ESTÚDIO]. Todos os direitos reservados.
+  </footer>
+
 </body>
-
 </html>
