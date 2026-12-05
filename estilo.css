@@ -1,0 +1,67 @@
+:root {
+  color-scheme: dark;
+  --fundo: #10162b;
+  --texto: #f6f4fb;
+  --suave: #bfcae4;
+  --ouro: #ffda88;
+  --linha: #34415f;
+  font-family: system-ui, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ouro); outline-offset: 5px; }
+.limite { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+.pular { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; background: var(--fundo); padding: .75rem; transform: translateY(-150%); }
+.pular:focus { transform: none; }
+.barra { border-bottom: 1px solid var(--linha); }
+.navegacao, .rodape { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; flex-wrap: wrap; }
+.marca, nav { display: flex; align-items: center; gap: 1.25rem; }
+.marca { gap: .6rem; font-weight: 750; }
+.marca img { border-radius: .6rem; }
+.navegacao a { text-decoration: none; }
+nav a { color: var(--suave); }
+nav a:hover { color: var(--texto); text-decoration: underline; }
+.capa {
+  display: grid;
+  align-items: center;
+  min-height: min(680px, 85svh);
+  background: linear-gradient(90deg, #0b1023 2%, #0b1023eb 32%, #0b10231a 100%), url("assets/costa.webp") center right / cover;
+  border-bottom: 1px solid var(--linha);
+}
+.capa-conteudo { padding-block: 4rem; }
+.origem, .categoria { color: var(--ouro); font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, h3, p { margin-block: 0; }
+h1 { margin-top: 1.25rem; font-size: clamp(2.55rem, 8.6vw, 6.9rem); line-height: .96; letter-spacing: -.07em; }
+h1 span { color: var(--ouro); }
+.intro { max-width: 33ch; color: var(--suave); margin-block: 1.6rem 2rem; font-size: clamp(1.04rem, 2vw, 1.25rem); line-height: 1.6; }
+.botao { display: inline-flex; gap: 1rem; align-items: center; background: var(--ouro); color: #181b2c; font-weight: 750; text-decoration: none; padding: .9rem 1.2rem; border-radius: .65rem; }
+.botao:hover { background: #fff0c9; }
+.projetos, .sobre-conteudo { padding-block: clamp(3rem, 7vw, 6rem); }
+h2 { font-size: clamp(2rem, 5vw, 3.9rem); letter-spacing: -.055em; line-height: 1; }
+.projeto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); margin-top: 2rem; border: 1px solid var(--linha); overflow: hidden; border-radius: 1.25rem; background: #18213a; }
+.ilustracao { display: grid; place-items: center; min-height: 220px; background: radial-gradient(ellipse at 65% 25%, #425780, #232e51 65%); }
+.barras { height: 7.5rem; display: flex; align-items: end; gap: .52rem; transform: rotate(-9deg); }
+.barras i { width: 1.5rem; border-radius: .38rem; height: 33%; background: #929ff7; }
+.barras i:nth-child(2) { height: 50%; }
+.barras i:nth-child(3) { height: 73%; }
+.barras i:nth-child(4) { height: 100%; background: var(--ouro); }
+.ilustracao-leitura { background: radial-gradient(ellipse at 65% 25%, #504a76, #2a2548 65%); }
+.livro { display: flex; gap: .28rem; transform: rotate(-9deg); }
+.livro i { width: 3.45rem; height: 4.4rem; border: .3rem solid #d2cafa; border-radius: .65rem .25rem .25rem .65rem; background: repeating-linear-gradient(to bottom, transparent 0 .74rem, #d2cafa 0 .84rem); }
+.livro i + i { border-color: var(--ouro); border-radius: .25rem .65rem .65rem .25rem; background: repeating-linear-gradient(to bottom, transparent 0 .74rem, var(--ouro) 0 .84rem); }
+.projeto-texto { padding: clamp(1.5rem, 5vw, 3.75rem); }
+h3 { margin-block: .6rem .8rem; font-size: clamp(1.7rem, 4vw, 2.7rem); letter-spacing: -.04em; }
+.projeto-texto p:not(.categoria), .sobre p { color: var(--suave); line-height: 1.65; max-width: 48ch; }
+.loja { display: inline-block; margin-top: 1.4rem; color: var(--ouro); font-weight: 700; text-underline-offset: .25em; }
+.sobre { background: #151d33; border-block: 1px solid var(--linha); }
+.sobre-conteudo { display: grid; gap: 1.5rem; grid-template-columns: 1fr 1fr; }
+.rodape { color: var(--suave); font-size: .9rem; }
+@media (max-width: 650px) {
+  .limite { width: calc(100% - 2rem); }
+  .capa { min-height: 560px; background-position: 72% center; background-image: linear-gradient(90deg, #0b1023ed, #0b1023a1), url("assets/costa.webp"); }
+  .projeto, .sobre-conteudo { grid-template-columns: 1fr; }
+  .ilustracao { min-height: 160px; }
+}
