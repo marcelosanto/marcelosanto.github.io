@@ -1,30 +1,91 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de Privacidade do GBA Forge</title>
-<style>
-body { margin: 0; color: #151827; background: #f4f6fb; font: 1rem/1.6 system-ui, sans-serif; }
-main { max-width: 44rem; margin: auto; padding: 2rem 1.25rem 4rem; }
-h1, h2 { line-height: 1.25; }
-a { color: #3930a0; }
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Política de Privacidade do GBA Forge</title>
+    <style>
+        body {
+            margin: 0;
+            color: #151827;
+            background: #f4f6fb;
+            font: 1rem/1.6 system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 44rem;
+            margin: auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        h1,
+        h2 {
+            line-height: 1.25;
+        }
+
+        a {
+            color: #3930a0;
+        }
+    </style>
 </head>
+
 <body>
-<main>
-<h1>Política de Privacidade do GBA Forge</h1>
-<p>Capixaba Apps &amp; Games · 12 de dezembro de 2026</p>
-<h2>Arquivos e dados no aparelho</h2>
-<p>O GBA Forge acessa os arquivos e as pastas que você seleciona para importar jogos ou imagens. As ROMs importadas, capas, configurações, cheats e saves são armazenados no espaço do app. A emulação funciona offline e o app não oferece cadastro.</p>
-<h2>Busca de capas</h2>
-<p>Quando você solicita uma capa, o app acessa o catálogo do Libretro hospedado no GitHub e solicita a imagem ao Libretro ou ao GitHub. Esses serviços recebem os dados técnicos da conexão, como o endereço IP e o arquivo solicitado. A identificação da ROM e a pesquisa de títulos são processadas no aparelho. A ROM e seus saves não são enviados nesses pedidos.</p>
-<h2>Bluetooth e jogo local</h2>
-<p>O modo Link usa Bluetooth para descobrir e conectar aparelhos próximos. O app utiliza o nome e o identificador do dispositivo para exibir e estabelecer a conexão. Os dados necessários à partida são enviados diretamente ao aparelho conectado. Em versões antigas do Android, o sistema pode solicitar permissão de localização para descobrir dispositivos Bluetooth. O app usa essa permissão para a descoberta e não consulta coordenadas GPS.</p>
-<h2>Retenção, backup e remoção</h2>
-<p>Os dados locais permanecem até serem removidos no app ou pelas configurações do Android. Você pode revogar as permissões no sistema. O backup e a transferência de dados do Android, quando disponíveis e habilitados no aparelho, podem manter uma cópia e restaurar dados do app. Gerencie essas cópias nas configurações de backup do Android.</p>
-<h2>Contato</h2>
-<p>Para dúvidas sobre a privacidade no GBA Forge, escreva para <a href="mailto:spacebr25@gmail.com?subject=Privacidade%20do%20GBA%20Forge">spacebr25@gmail.com</a>. Saiba mais sobre o estúdio no <a href="https://marcelosanto.github.io/">site da Capixaba Apps &amp; Games</a>.</p>
-</main>
+    <main>
+        <h1>Política de Privacidade do GBA Forge</h1>
+        <p>Capixaba Apps &amp; Games · Atualizada em 17 de dezembro de 2026</p>
+        <p>Você pode jogar offline sem conta. O login no RetroAchievements, a busca de capas e o Cabo Link são
+            opcionais. O GBA Forge não cria contas próprias.</p>
+        <h2>Dados no aparelho</h2>
+        <p>O app acessa os arquivos e pastas que você seleciona. Guarda no aparelho os jogos importados, as capas, as
+            configurações, os controles, os códigos de trapaça, o histórico de uso, os saves e os estados de jogo. Os
+            serviços de conquistas e capas não recebem o arquivo da ROM, os saves ou cópias da memória do emulador.</p>
+        <h2>RetroAchievements</h2>
+        <p>Ao tocar em Entrar, você envia seu usuário e senha diretamente ao RetroAchievements por HTTPS para
+            autenticação. O app não grava sua senha. Para manter a conexão, guarda um token de sessão criptografado com
+            uma chave do Android Keystore. Também armazena localmente o nome de usuário, as pontuações e o endereço da
+            imagem de perfil.</p>
+        <p>Enquanto a conta estiver conectada, ao abrir um jogo o app envia ao RetroAchievements um identificador
+            calculado a partir da ROM (hash MD5). Para consultar e sincronizar conquistas, envia usuário, token,
+            identificadores do jogo e das conquistas e o modo de jogo. O app avalia as condições das conquistas no
+            próprio aparelho.</p>
+        <p>Enquanto a sessão do jogo estiver aberta, o app informa periodicamente ao serviço o título do jogo e o modo.
+            Esses envios podem continuar durante a pausa ou em segundo plano enquanto o processo estiver ativo. Essa
+            presença e suas conquistas podem aparecer no seu perfil. Desativar os avisos de medalhas só oculta as
+            notificações. Para interromper a sincronização e a presença, use Ajustes → RetroAchievements → Sair.</p>
+        <p>O app guarda identificadores de conquistas pendentes por usuário, jogo e modo. Se a conexão falhar, tenta
+            novamente durante a sessão e ao reabrir o jogo na mesma conta e modo. A confirmação do serviço remove a
+            pendência.</p>
+        <h2>Capas, imagens e conexões</h2>
+        <p>Quando você busca capas, o app consulta o catálogo do Libretro no GitHub. A pesquisa de títulos e a
+            comparação do CRC32 ocorrem no aparelho. Para baixar a imagem, o app solicita ao Libretro ou ao GitHub um
+            arquivo cujo nome pode identificar o jogo. Imagens de perfil e medalhas são solicitadas ao
+            RetroAchievements.</p>
+        <p>Essas conexões usam HTTPS. Os servidores recebem o endereço IP e o recurso solicitado. As solicitações à API
+            do RetroAchievements também identificam o GBA Forge, sua versão e a plataforma Android.</p>
+        <h2>Cabo Link por Bluetooth</h2>
+        <p>O app usa o nome e o endereço Bluetooth para identificar aparelhos próximos e estabelecer a conexão. O
+            aparelho conectado pode receber o título do jogo, dados da partida e solicitações de troca ou batalha. Em
+            versões antigas do Android, a descoberta pode exigir permissão de localização. O app não consulta
+            coordenadas GPS. Você pode revogar as permissões nos ajustes do Android.</p>
+        <h2>Retenção, backup e exclusão</h2>
+        <p>Sair remove do app o token e os dados locais do perfil. As pendências permanecem para permitir nova
+            tentativa. Sair não exclui sua conta nem os registros no RetroAchievements. Para gerenciar ou solicitar a
+            exclusão desses dados, procure o próprio serviço em <a
+                href="https://retroachievements.org/">retroachievements.org</a>. A retenção nos serviços externos segue
+            as políticas de cada provedor.</p>
+        <p>Para apagar todos os dados locais do app, inclusive as pendências, use as opções de armazenamento do GBA
+            Forge nos ajustes do Android. Isso também apaga os saves locais. Os arquivos originais fora do app
+            permanecem. O backup do Android pode restaurar dados locais. O app exclui o armazenamento de credenciais e a
+            fila de conquistas das regras de backup e transferência. Gerencie cópias anteriores nas configurações do
+            Android.</p>
+        <h2>Contato</h2>
+        <p>Para dúvidas ou solicitações sobre dados pessoais, escreva à Capixaba Apps &amp; Games em <a
+                href="mailto:spacebr25@gmail.com?subject=Privacidade%20do%20GBA%20Forge">spacebr25@gmail.com</a>. Não
+            envie senhas, tokens ou arquivos de jogos.</p>
+        <p>Saiba mais sobre o estúdio no <a href="https://marcelosanto.github.io/">site da Capixaba Apps &amp;
+                Games</a>.</p>
+    </main>
 </body>
+
 </html>
